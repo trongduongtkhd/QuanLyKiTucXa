@@ -1,4 +1,6 @@
 ﻿using dorm_manager.DTO;
+using dorm_manager.DTO.Dorms;
+using dorm_manager.Entity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -21,7 +23,7 @@ namespace dorm_manager.Service
                 {
                     DormId = s.DormId,
                     DormName = s.DormName,
-                    ImageUrl = s.ImageUrl,
+                 
                 }).ToListAsync();
             return dorm;
         }
@@ -44,18 +46,71 @@ namespace dorm_manager.Service
 
         public async Task<List<RoomDto>> GetRoomByDormId(int dormitoryId)
         {
-            var room = await _context.Rooms
+            var rooms = await _context.Rooms
+                .Include(r => r.Dormitories)
+                .Include(r => r.RoomFacilities)
+                    .ThenInclude(rf => rf.Facility)
+                .Include(r => r.Students)
                 .Where(r => r.DormitoryId == dormitoryId)
                 .Select(r => new RoomDto
                 {
                     RoomId = r.RoomId,
+
                     RoomNumber = r.RoomNumber,
-                    Status = r.Status,
+
+                    DormName = r.Dormitories.DormName,
+
                     Capacity = r.Capacity,
-                    CurrentOccupancy = r.CurrentOccupancy
+
+                    CurrentOccupancy = r.Students.Count(),
+
+                    Price = r.Price,
+
+                    Facilities = r.RoomFacilities
+                        .Select(rf => rf.Facility.facilityName)
+                        .ToList()
                 })
                 .ToListAsync();
-            return room;
+
+            return rooms;
+        }
+        public async Task Create(CreateDormDto dto)
+        {
+            var dorm = new Dormitories
+            {
+                DormName = dto.DormName
+            };
+
+            _context.Dormitories.Add(dorm);
+
+            await _context.SaveChangesAsync();
+        }
+        public async Task Update(int id, UpdateDormDto dto)
+        {
+            var dorm = await _context.Dormitories.FindAsync(id);
+
+            if (dorm == null)
+                throw new Exception("Dorm not found");
+
+            dorm.DormName = dto.DormName;
+
+            await _context.SaveChangesAsync();
+        }
+        public async Task Delete(int id)
+        {
+            var dorm = await _context.Dormitories
+                .Include(d => d.Rooms)
+                .FirstOrDefaultAsync(d => d.DormId == id);
+
+            if (dorm == null)
+                throw new Exception("Dorm not found");
+
+            if (dorm.Rooms.Any())
+                throw new Exception("Cannot delete dorm because it still contains rooms.");
+
+            _context.Dormitories.Remove(dorm);
+
+            await _context.SaveChangesAsync();
         }
     }
 }

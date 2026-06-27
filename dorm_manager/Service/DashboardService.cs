@@ -26,8 +26,7 @@ namespace dorm_manager.Service
 
                 AvailableRooms =
                     await _context.Rooms
-                        .CountAsync(r =>
-                            r.Status == "AVAILABLE"),
+                        .CountAsync(r => r.Students.Count() < r.Capacity),
 
                 PendingRegistrations =
                     await _context.Registrations

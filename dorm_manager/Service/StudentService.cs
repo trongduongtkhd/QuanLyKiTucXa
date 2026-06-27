@@ -246,7 +246,7 @@ namespace dorm_manager.Service
                 dto.Gender;
 
             student.DateOfBirth =
-                (DateTime)dto.DateOfBirth;
+                dto.DateOfBirth;
 
             student.PhoneNumber =
                 dto.PhoneNumber;

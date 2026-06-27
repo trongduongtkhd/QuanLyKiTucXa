@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace dorm_manager.DTO
+namespace dorm_manager.DTO.Dorms
 {
     public class DormDto
     {
@@ -8,8 +8,7 @@ namespace dorm_manager.DTO
         public int DormId { get; set; }
         [Required]
         public string DormName { get; set; }
-        [Required]
-        public string? ImageUrl { get; set; }
+      
         
     }
 }

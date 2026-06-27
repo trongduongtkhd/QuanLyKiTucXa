@@ -12,7 +12,7 @@ using dorm_manager;
 namespace dorm_manager.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260424145112_InitDatabase")]
+    [Migration("20260625155156_InitDatabase")]
     partial class InitDatabase
     {
         /// <inheritdoc />
@@ -129,6 +129,42 @@ namespace dorm_manager.Migrations
                     b.ToTable("Notifications");
                 });
 
+            modelBuilder.Entity("dorm_manager.Entity.Payment", b =>
+                {
+                    b.Property<int>("PaymentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("payment_id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PaymentId"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("amount");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("due_date");
+
+                    b.Property<DateTime?>("PaidDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("paid_date");
+
+                    b.Property<string>("Status")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("status");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int")
+                        .HasColumnName("student_id");
+
+                    b.HasKey("PaymentId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Payments");
+                });
+
             modelBuilder.Entity("dorm_manager.Entity.Registrations", b =>
                 {
                     b.Property<int>("RegistrationId")
@@ -241,7 +277,7 @@ namespace dorm_manager.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("academic_year");
 
-                    b.Property<DateTime>("DateOfBirth")
+                    b.Property<DateTime?>("DateOfBirth")
                         .HasColumnType("datetime2")
                         .HasColumnName("date_of_birth");
 
@@ -281,6 +317,17 @@ namespace dorm_manager.Migrations
                     b.HasOne("dorm_manager.Entity.Student", "Student")
                         .WithOne("Account")
                         .HasForeignKey("dorm_manager.Entity.Accounts", "StudentId");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("dorm_manager.Entity.Payment", b =>
+                {
+                    b.HasOne("dorm_manager.Entity.Student", "Student")
+                        .WithMany("Payments")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Student");
                 });
@@ -363,6 +410,8 @@ namespace dorm_manager.Migrations
             modelBuilder.Entity("dorm_manager.Entity.Student", b =>
                 {
                     b.Navigation("Account");
+
+                    b.Navigation("Payments");
                 });
 #pragma warning restore 612, 618
         }

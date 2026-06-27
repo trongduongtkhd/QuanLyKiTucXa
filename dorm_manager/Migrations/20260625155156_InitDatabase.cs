@@ -111,7 +111,7 @@ namespace dorm_manager.Migrations
                     full_name = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     email = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     room_id = table.Column<int>(type: "int", nullable: true),
-                    date_of_birth = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    date_of_birth = table.Column<DateTime>(type: "datetime2", nullable: true),
                     gender = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     phone = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     major = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -146,6 +146,29 @@ namespace dorm_manager.Migrations
                         column: x => x.student_id,
                         principalTable: "Students",
                         principalColumn: "student_id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Payments",
+                columns: table => new
+                {
+                    payment_id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    student_id = table.Column<int>(type: "int", nullable: false),
+                    amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    due_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    paid_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    status = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Payments", x => x.payment_id);
+                    table.ForeignKey(
+                        name: "FK_Payments_Students_student_id",
+                        column: x => x.student_id,
+                        principalTable: "Students",
+                        principalColumn: "student_id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -186,6 +209,11 @@ namespace dorm_manager.Migrations
                 filter: "[student_id] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Payments_student_id",
+                table: "Payments",
+                column: "student_id");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Registrations_room_id",
                 table: "Registrations",
                 column: "room_id");
@@ -219,6 +247,9 @@ namespace dorm_manager.Migrations
 
             migrationBuilder.DropTable(
                 name: "Notifications");
+
+            migrationBuilder.DropTable(
+                name: "Payments");
 
             migrationBuilder.DropTable(
                 name: "Registrations");

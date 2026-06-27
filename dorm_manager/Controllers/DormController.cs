@@ -1,11 +1,12 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using dorm_manager.DTO;
+using dorm_manager.DTO.Dorms;
+using dorm_manager.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using dorm_manager.DTO;
-using dorm_manager.Service;
 
 namespace dorm_manager.Controllers
 {
@@ -42,6 +43,29 @@ namespace dorm_manager.Controllers
         {
             var students = await _dormService.GetRoomByDormId(id);
             return Ok(students);
+        }
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        public async Task<IActionResult> CreateDorm(CreateDormDto dto) 
+        {
+            await _dormService.Create(dto);
+            return Ok(); 
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}")] 
+        public async Task<IActionResult> UpdateDorm(int id, UpdateDormDto dto) 
+        {
+            await _dormService.Update(id, dto);
+            return Ok(); 
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteDorm(int id) 
+        { 
+            await _dormService.Delete(id); 
+            return Ok(); 
         }
     }
 }

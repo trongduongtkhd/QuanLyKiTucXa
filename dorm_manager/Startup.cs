@@ -76,9 +76,10 @@ namespace dorm_manager
             services.AddScoped<IRegistrationService, RegistrationService>();
             services.AddScoped<INotificationsService, NotificationsService>();
             services.AddScoped<IPaymentService, PaymentService>();
-            services.AddScoped<
-    IDashboardService,
-    DashboardService>();
+            services.AddScoped<IFacilityService, FacilityService>();
+            services.AddScoped<IDashboardService, DashboardService>();
+
+
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "dorm_manager", Version = "v1" });
@@ -120,7 +121,7 @@ namespace dorm_manager
                 app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "dorm_manager v1"));
             }
 
-            app.UseHttpsRedirection();
+            //app.UseHttpsRedirection();
 
             app.UseRouting();
 

@@ -18,7 +18,7 @@ namespace dorm_manager.Entity
         [Column("room_id")]
         public int? RoomId { get; set; }
         [Column("date_of_birth")]
-        public DateTime DateOfBirth { get; set; }
+        public DateTime? DateOfBirth { get; set; }
         [Column("gender")]
         public string Gender { get; set; }
         [Column("phone")]

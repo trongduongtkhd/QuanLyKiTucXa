@@ -17,8 +17,6 @@ namespace dorm_manager.DTO
         [Required]
         public int CurrentOccupancy { get; set; }
         [Required]
-        public string Status { get; set; }
-        [Required]
         public List<string> Facilities { get; set; }
         [Required]
         public decimal Price { get; set; }
@@ -37,8 +35,6 @@ namespace dorm_manager.DTO
         [Required]
         public int CurrentOccupancy { get; set; }
         [Required]
-        public string Status { get; set; }
-        [Required]
         public List<string> Facilities { get; set; }
         [Required]
         public decimal Price { get; set; }
@@ -55,8 +51,8 @@ namespace dorm_manager.DTO
         [Required]
         [EmailAddress]
         public string Email { get; set; }
-        [Required]
-        public DateTime DateOfBirth { get; set; }
+        
+        public DateTime? DateOfBirth { get; set; }
         [Required]
         public string Gender { get; set; }
         [Required]

@@ -32,16 +32,19 @@ namespace dorm_manager.Service
                 var room = await _appDbContext.Rooms
                     .FromSqlRaw("SELECT * FROM Rooms WITH (UPDLOCK, ROWLOCK) WHERE room_id = {0}", reg.RoomId)
                     .FirstOrDefaultAsync();
-                if (room.CurrentOccupancy >= room.Capacity)
-                    throw new Exception("phong da day");
+                var currentOccupancy = await _appDbContext.Students
+
+                      .CountAsync(s => s.RoomId == room.RoomId);
+
+                if (currentOccupancy >= room.Capacity)
+                {
+                    throw new Exception("Phong da day");
+                }
                 var student = await _appDbContext.Students
                     .FirstOrDefaultAsync(x => x.StudentId == reg.StudentId);
                 if (student.RoomId != null)
                     throw new Exception("sinh vien da co phong");
                 student.RoomId = room.RoomId;
-                room.CurrentOccupancy++;
-                if (room.CurrentOccupancy >= room.Capacity)
-                    room.Status = "FULL";
                 reg.Status = "APPROVED";
                 reg.ApprovedBy = adminId;
                 reg.ApprovedDate = DateTime.Now;

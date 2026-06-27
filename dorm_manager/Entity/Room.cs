@@ -21,11 +21,12 @@ namespace dorm_manager.Entity
 
         [Column("capacity")]
         public int Capacity { get; set; }
+        [Column("current_occupancy")]
+        public int CurrentOccupancy { get; set; }
 
         [Column("room_status")]
         public string Status { get; set; }
-        [Column("current_occupancy")]
-        public int CurrentOccupancy { get; set; }
+
         [Column("price")]
         public decimal Price { get; set; }
 
