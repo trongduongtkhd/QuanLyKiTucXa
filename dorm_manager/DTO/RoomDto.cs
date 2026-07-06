@@ -16,6 +16,9 @@ namespace dorm_manager.DTO
         public int Capacity { get; set; }
         [Required]
         public int CurrentOccupancy { get; set; }
+
+        [Required]
+        public string Status { get; set; }
         [Required]
         public List<string> Facilities { get; set; }
         [Required]

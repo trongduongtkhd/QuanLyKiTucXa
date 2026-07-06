@@ -27,6 +27,7 @@ namespace dorm_manager.Service
                     Capacity = r.Capacity,
                     CurrentOccupancy = r.Students.Count(),
                     DormName = r.Dormitories.DormName,
+                    Status = r.Status,
                     Price = r.Price
                 }).ToListAsync();
             return rooms;
